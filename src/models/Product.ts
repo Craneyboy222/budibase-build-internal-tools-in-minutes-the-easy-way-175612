@@ -1,0 +1,1 @@
+// As there was no Product model mentioned in the schema, this is left intentionally blank for future expansions related to product-like entities.

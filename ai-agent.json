@@ -1,0 +1,11 @@
+{
+  "agentName": "EnterpriseAI",
+  "capabilities": [
+    "naturalLanguageProcessing",
+    "taskAutomation",
+    "dataAnalysis"
+  ],
+  "integrations": {
+    "thirdPartyAPIs": ["Google", "Microsoft", "Amazon"]
+  }
+}

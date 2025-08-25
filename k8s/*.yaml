@@ -1,0 +1,57 @@
+/*
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprise-app
+  template:
+    metadata:
+      labels:
+        app: enterprise-app
+    spec:
+      containers:
+      - name: enterprise-app
+        image: enterprise-app:latest
+        ports:
+        - containerPort: 80
+        envFrom:
+        - configMapRef:
+            name: enterprise-app-config
+        - secretRef:
+            name: enterprise-app-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enterprise-app-service
+spec:
+  selector:
+    app: enterprise-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: enterprise-app-config
+data:
+  NODE_ENV: production
+  DATABASE_URL: postgres://user:password@postgresql-service:5432/enterpriseapp
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: enterprise-app-secrets
+type: Opaque
+data:
+  JWT_SECRET: c29tZXNlY3JldA==
+  OAUTH_CLIENT_ID: Y2xpZW50aWQ=
+  OAUTH_CLIENT_SECRET: c2VjcmV0
+*/

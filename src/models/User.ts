@@ -1,0 +1,1 @@
+import { PrismaClient } from '@prisma/client';\n\nconst prisma = new PrismaClient();\n\nexport async function getUserById(userId: string) {\n  return await prisma.user.findUnique({\n    where: { id: userId },\n  });\n}\n\nexport async function createUser(email: string, password: string) {\n  return await prisma.user.create({\n    data: { email, password },\n  });\n}

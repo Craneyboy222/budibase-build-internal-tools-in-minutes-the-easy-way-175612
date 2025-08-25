@@ -1,0 +1,38 @@
+/* Utility styles */
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.text-center {
+  @apply text-center;
+}
+
+.mt-4 {
+  @apply mt-4;
+}
+
+.mb-4 {
+  @apply mb-4;
+}
+
+.p-4 {
+  @apply p-4;
+}
+
+.rounded-md {
+  @apply rounded-md;
+}
+
+.shadow-md {
+  @apply shadow-md;
+}
+
+/* Accessibility utilities */
+.sr-only {
+  @apply sr-only;
+}
+
+.focus-visible {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500;
+}
